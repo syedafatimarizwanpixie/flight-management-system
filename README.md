@@ -38,7 +38,7 @@ A departure control system that uses an array-based Max-Heap so the highest-prio
 - Priority Score = Base Score + Delay Minutes (Emergency 300, Delayed 200, Scheduled 100)
 
 ### How to Run
-1. Open [your Module 2 file name].cpp in Visual Studio.
+1. Open DSA Project - FMS - Module 2.cpp in Visual Studio.
 2. Build and run the program.
 3. Use the menu to choose an option.
 

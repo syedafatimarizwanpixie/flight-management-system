@@ -3,7 +3,6 @@
 #include <string>
 using namespace std;
 
-
 int CalculatePriorityScore(string status, int delayMinutes)
 {
 
@@ -25,7 +24,6 @@ int CalculatePriorityScore(string status, int delayMinutes)
         return -1; // Return -1 to indicate an error
     }
 }
-
 
 struct Node
 {
@@ -121,13 +119,10 @@ public:
     void ShowHeapArray(Node A[], int heapsize);
 };
 
-
-
-float timeToFloat(string t)     
+float timeToFloat(string t)
 {
     return stoi(t.substr(0, 2)) + stoi(t.substr(3, 2)) / 100.0f + 0.001f;
 }
-
 
 class FlightBST : public MaxHeap
 {
@@ -151,11 +146,10 @@ public:
 
         Node *z = new Node(flightID, source, destination, airline, depTime, arrTime, tPrice, status, hasSpecialNeeds, 0);
 
-
         int d = (stoi(arrTime.substr(0, 2)) * 60 + stoi(arrTime.substr(3, 2))) - (stoi(depTime.substr(0, 2)) * 60 + stoi(depTime.substr(3, 2)));
-        if (d < 0) d += 1440;
+        if (d < 0)
+            d += 1440;
         z->flightDuration = d / 60;
-
 
         Node *y = nullptr;
         Node *x = root;
@@ -179,7 +173,6 @@ public:
             y->left = z;
         else
             y->right = z;
-
     }
 
     Node *search(int flightID)
@@ -309,7 +302,6 @@ public:
 
         delete z; // Free the memory for the removed node.
         cout << "\nFlight deleted successfully.\n";
-
     }
 
     float FlightDur(Node *A, int flightID, float arrTime, float depTime)
@@ -466,7 +458,6 @@ public:
 
             BSTsaveToFile(x->left, out);
             BSTsaveToFile(x->right, out);
-
         }
     }
 
@@ -512,16 +503,16 @@ public:
             getline(in, status, ',');
             getline(in, delay, ',');
             getline(in, score, ',');
-            getline(in, special);     
+            getline(in, special);
 
             bool hasSpecialNeeds = (special == "present");
 
             if (search(stoi(id)) != nullptr)
-            continue;
+                continue;
 
             insert(stoi(id), source, destination, airline, dep, arr, stoi(price), status, hasSpecialNeeds);
 
-            Node* n = search(stoi(id));
+            Node *n = search(stoi(id));
             if (n != nullptr)
             {
                 n->flightDuration = stof(dur);
@@ -557,18 +548,16 @@ public:
     }
 };
 
-
 void UpdateBSTFlight(FlightBST &tree, int flightId, Node f)
 {
     Node *t = tree.search(flightId);
 
-    if(t != nullptr)
+    if (t != nullptr)
     {
         t->Status = f.Status;
         t->PriorityScore = f.PriorityScore;
         t->delayMinutes = f.delayMinutes;
     }
-
 }
 
 bool MaxHeap::hasHigherPriority(const Node &a, const Node &b)
@@ -883,24 +872,20 @@ int main()
     loadQueue(A, heapSize);
     heap.BuildHeap(A, heapSize, heapSize);
 
-
     do
     {
 
-            
-        cout << "================ FLIGHT MANAGEMENT SYSTEM ================\n ";
+        cout << "\n================ FLIGHT MANAGEMENT SYSTEM ================\n ";
         cout << "Which System would you like to enter?" << endl;
         cout << "1. Flight Database\n";
         cout << "2. Runway Command\n";
         cout << "3. Exit\n";
         cout << "==========================================================\n";
 
-        cout << "Enter your Choice: \n";
+        cout << "Enter your Choice: ";
         cin >> Choice;
 
-
-
-        if(Choice == 1)
+        if (Choice == 1)
         {
 
             do
@@ -962,8 +947,8 @@ int main()
                         flightId,
                         hasSpecialNeeds);
 
-                    tree.insert( flightId, source, destination, airline, depTime, arrTime, tPrice, "Scheduled", hasSpecialNeeds);
-                    
+                    tree.insert(flightId, source, destination, airline, depTime, arrTime, tPrice, "Scheduled", hasSpecialNeeds);
+
                     cout << "Flight Inserted Successfully!";
 
                     // cout << "\nChecking all flights after insertion:\n";
@@ -992,7 +977,7 @@ int main()
                         cout << "\nFlight Record:\n";
 
                         tree.display(result, result->flightID, result->Source, result->Destination,
-                                    timeToFloat(result->departureTime), timeToFloat(result->arrivalTime));
+                                     timeToFloat(result->departureTime), timeToFloat(result->arrivalTime));
                     }
                     else
                     {
@@ -1012,7 +997,6 @@ int main()
                     if (result != nullptr)
                     {
                         tree.deleteNode(A, flightId, heapSize);
-
                     }
                     else
                     {
@@ -1110,17 +1094,15 @@ int main()
 
                     if (heap.FindFlightIndex(A, heapSize, flightId) != 0)
                     {
-                            cout << "Flight is on the Departure Board. Use Runway Command to change it.\n";
-                            break;
+                        cout << "Flight is on the Departure Board. Use Runway Command to change it.\n";
+                        break;
                     }
-                    
-                        
+
                     if (result == nullptr)
                     {
-                        
+
                         cout << "Flight Doesn't Exist!";
                         break;
-                        
                     }
 
                     cout << "Select Status:\n";
@@ -1128,7 +1110,7 @@ int main()
                     cout << "2. Delayed\n";
                     cout << "3. Cancelled\n";
                     cout << "4. Early\n";
-                    cout << "Enter your choice:" <<endl;
+                    cout << "Enter your choice:" << endl;
                     int statusBchoice;
                     int hoursD = 0;
                     int hoursE = 0;
@@ -1187,7 +1169,6 @@ int main()
                 }
 
             } while (Bchoice != 0);
-
         }
 
         else if (Choice == 2)
@@ -1210,258 +1191,250 @@ int main()
                 switch (Hchoice)
                 {
 
-                    case 1:
+                case 1:
+                {
+
+                    if (heapSize >= 100)
                     {
-
-                            if (heapSize >= 100)
-                            {
-                                cout << "Runway is full!" << endl;
-                                break;
-                            }
-
-                            cout << "Enter Flight ID to Insert: " <<endl;
-                            cin >> flightId;
-
-                            Node* f = tree.search(flightId);
-
-                            if(f == nullptr)
-                            {
-                                cout << "There are no flights in the Flight Database!" <<endl;
-                                break;
-                            }
-
-                            if(heap.FindFlightIndex(A, heapSize, flightId) != 0)
-                            {
-                                cout << "This flight is already on the Runway!" <<endl;
-                                break;
-                            }
-
-
-                            cout << "Enter Status (Scheduled/Delayed): ";
-                            cin >> status;
-                            if (status != "Scheduled" && status != "scheduled" && status != "Delayed" && status != "delayed")
-                            {
-                                cout << "Invalid Status!" << endl;
-                                break;
-                            }
-                            else if (status == "Delayed" || status == "delayed")
-                            {
-                                cout << "Enter Delay Minutes: ";
-                                cin >> delMin;
-                                if (delMin < 1 || delMin > 99)
-                                {
-                                    cout << "Invalid Delay Minutes(1-99 only)!" << endl;
-                                    break;
-                                }
-                            }
-                            else
-                            {
-                                delMin = 0;
-                            }
-
-
-
-
-                            heap.MaxHeapInsert(A, flightId, f->Source, f->Destination, f->Airline, f->departureTime, f->arrivalTime, f->flightDuration, f->ticketPrice, status, delMin, heapSize);
-                            int n = heapSize;
-
-                            UpdateBSTFlight(tree, flightId, A[heap.FindFlightIndex(A, heapSize, flightId)]);
-
-                            cout << "New flight inserted!" << endl;
-
-                            cout << "Priority Score of New Flight " << flightId << " :" << CalculatePriorityScore(status, delMin) << endl;
-                        
-
+                        cout << "Runway is full!" << endl;
                         break;
                     }
 
-                    case 2:
+                    cout << "Enter Flight ID to Insert: " << endl;
+                    cin >> flightId;
+
+                    Node *f = tree.search(flightId);
+
+                    if (f == nullptr)
                     {
-                        if (heapSize == 0)
+                        cout << "There are no flights in the Flight Database!" << endl;
+                        break;
+                    }
+
+                    if (heap.FindFlightIndex(A, heapSize, flightId) != 0)
+                    {
+                        cout << "This flight is already on the Runway!" << endl;
+                        break;
+                    }
+
+                    cout << "Enter Status (Scheduled/Delayed): ";
+                    cin >> status;
+                    if (status != "Scheduled" && status != "scheduled" && status != "Delayed" && status != "delayed")
+                    {
+                        cout << "Invalid Status!" << endl;
+                        break;
+                    }
+                    else if (status == "Delayed" || status == "delayed")
+                    {
+                        cout << "Enter Delay Minutes: ";
+                        cin >> delMin;
+                        if (delMin < 1 || delMin > 99)
                         {
-                            cout << "No Registered Flights yet!" << endl;
+                            cout << "Invalid Delay Minutes(1-99 only)!" << endl;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        delMin = 0;
+                    }
+
+                    heap.MaxHeapInsert(A, flightId, f->Source, f->Destination, f->Airline, f->departureTime, f->arrivalTime, f->flightDuration, f->ticketPrice, status, delMin, heapSize);
+                    int n = heapSize;
+
+                    UpdateBSTFlight(tree, flightId, A[heap.FindFlightIndex(A, heapSize, flightId)]);
+
+                    cout << "New flight inserted!" << endl;
+
+                    cout << "Priority Score of New Flight " << flightId << " :" << CalculatePriorityScore(status, delMin) << endl;
+
+                    break;
+                }
+
+                case 2:
+                {
+                    if (heapSize == 0)
+                    {
+                        cout << "No Registered Flights yet!" << endl;
+                    }
+                    else
+                    {
+                        cout << "Highest Priority Flight ID: " << A[1].flightID << endl;
+                        cout << "Priority Score: " << heap.HeapMaximum(A) << endl;
+                        cout << "Source: " << A[1].Source << endl;
+                        cout << "Destination: " << A[1].Destination << endl;
+                        cout << "Status: " << A[1].Status << endl;
+                    }
+
+                    break;
+                }
+
+                case 3:
+                {
+
+                    if (heapSize == 0)
+                    {
+                        cout << "No Registered Flights yet!" << endl;
+                    }
+                    else
+                    {
+                        Node flight = heap.HeapExtractMaximum(A, heapSize);
+                        cout << "Clear for Takeoff: " << endl;
+                        cout << "Flight ID:         " << flight.flightID << endl;
+                        cout << "Priority Score:    " << flight.PriorityScore << endl;
+                        cout << "Source:            " << flight.Source << endl;
+                        cout << "Destination:       " << flight.Destination << endl;
+                        cout << "Airline:           " << flight.Airline << endl;
+                        cout << "Departure Time:    " << flight.departureTime << endl;
+                        cout << "Arrival Time:      " << flight.arrivalTime << endl;
+                        cout << "Flight Duration:   " << flight.flightDuration << endl;
+                        cout << "Ticket Price:      " << flight.ticketPrice << endl;
+                        cout << "Status:            " << flight.Status << endl;
+                        cout << "Delay Minutes:     " << flight.delayMinutes << endl;
+
+                        n = heapSize;
+                    }
+
+                    break;
+                }
+                case 4:
+                {
+                    cout << "Enter Flight ID: ";
+                    cin >> flightId;
+
+                    int index = heap.FindFlightIndex(A, heapSize, flightId);
+
+                    if (index == 0)
+                    {
+                        cout << "Flight Not Found!" << endl;
+                    }
+                    else
+                    {
+                        if (A[index].Status == "Emergency" || A[index].Status == "emergency")
+                        {
+                            cout << "Flight already has Emergency status!" << endl;
+                            break;
                         }
                         else
                         {
-                            cout << "Highest Priority Flight ID: " << A[1].flightID << endl;
-                            cout << "Priority Score: " << heap.HeapMaximum(A) << endl;
-                            cout << "Source: " << A[1].Source << endl;
-                            cout << "Destination: " << A[1].Destination << endl;
-                            cout << "Status: " << A[1].Status << endl;
-                        }
+                            A[index].Status = "Emergency";
+                            A[index].PriorityScore = CalculatePriorityScore(A[index].Status, A[index].delayMinutes);
+                            UpdateBSTFlight(tree, flightId, A[index]);
+                            heap.HeapifyUp(A, index);
 
-                        break;
+                            cout << "Flight ID " << flightId << " has been declared as an Emergency Flight!" << endl;
+                        }
                     }
 
+                    break;
+                }
 
-                    case 3:
+                case 5:
+                {
+                    if (heapSize == 0)
                     {
-
-                        if (heapSize == 0)
-                        {
-                            cout << "No Registered Flights yet!" << endl;
-                        }
-                        else
-                        {
-                            Node flight = heap.HeapExtractMaximum(A, heapSize);
-                            cout << "Clear for Takeoff: " << endl;
-                            cout << "Flight ID:         " << flight.flightID << endl;
-                            cout << "Priority Score:    " << flight.PriorityScore << endl;
-                            cout << "Source:            " << flight.Source << endl;
-                            cout << "Destination:       " << flight.Destination << endl;
-                            cout << "Airline:           " << flight.Airline << endl;
-                            cout << "Departure Time:    " << flight.departureTime << endl;
-                            cout << "Arrival Time:      " << flight.arrivalTime << endl;
-                            cout << "Flight Duration:   " << flight.flightDuration << endl;
-                            cout << "Ticket Price:      " << flight.ticketPrice << endl;
-                            cout << "Status:            " << flight.Status << endl;
-                            cout << "Delay Minutes:     " << flight.delayMinutes << endl;
-
-                            n = heapSize;
-                        }
-
-                        break;
+                        cout << "No such Registered Flight yet!" << endl;
                     }
-                    case 4:
+                    else
                     {
                         cout << "Enter Flight ID: ";
                         cin >> flightId;
+                        cout << "Enter delay minutes: ";
+                        cin >> delMin;
 
-                        int index = heap.FindFlightIndex(A, heapSize, flightId);
+                        index = heap.FindFlightIndex(A, heapSize, flightId);
 
                         if (index == 0)
                         {
-                            cout << "Flight Not Found!" << endl;
+                            cout << "Flight not Found!" << endl;
                         }
                         else
                         {
-                            if (A[index].Status == "Emergency" || A[index].Status == "emergency")
+                            if (delMin < 1 || delMin > 99)
                             {
-                                cout << "Flight already has Emergency status!" << endl;
-                                break;
+                                cout << "Invalid delay minutes!(1-99)" << endl;
                             }
                             else
                             {
-                                A[index].Status = "Emergency";
+                                A[index].delayMinutes = A[index].delayMinutes + delMin;
+
+                                if (A[index].delayMinutes > 99)
+                                {
+                                    A[index].delayMinutes = 99;
+                                    cout << "Delay Minutes Capped" << endl;
+                                }
+
+                                if (A[index].Status == "Delayed" || A[index].Status == "delayed")
+                                {
+                                    A[index].Status = "Delayed";
+                                }
+                                else if (A[index].Status == "Emergency" || A[index].Status == "emergency")
+                                {
+                                    A[index].Status = "Emergency";
+                                }
+                                else
+                                {
+                                    A[index].Status = "Delayed";
+                                }
+
                                 A[index].PriorityScore = CalculatePriorityScore(A[index].Status, A[index].delayMinutes);
                                 UpdateBSTFlight(tree, flightId, A[index]);
                                 heap.HeapifyUp(A, index);
 
-                                cout << "Flight ID " << flightId << " has been declared as an Emergency Flight!" << endl;
+                                cout << "Flight ID " << flightId << " has been delayed by " << delMin << " minutes!" << endl;
                             }
                         }
-
-                        break;
                     }
+                    break;
+                }
 
-                    case 5:
+                case 6:
+                {
+                    if (heapSize == 0)
                     {
-                        if (heapSize == 0)
-                        {
-                            cout << "No such Registered Flight yet!" << endl;
-                        }
-                        else
-                        {
-                            cout << "Enter Flight ID: ";
-                            cin >> flightId;
-                            cout << "Enter delay minutes: ";
-                            cin >> delMin;
-
-                            index = heap.FindFlightIndex(A, heapSize, flightId);
-
-                            if (index == 0)
-                            {
-                                cout << "Flight not Found!" << endl;
-                            }
-                            else
-                            {
-                                if (delMin < 1 || delMin > 99)
-                                {
-                                    cout << "Invalid delay minutes!(1-99)" << endl;
-                                }
-                                else
-                                {
-                                    A[index].delayMinutes = A[index].delayMinutes + delMin;
-
-                                    if (A[index].delayMinutes > 99)
-                                    {
-                                        A[index].delayMinutes = 99;
-                                        cout << "Delay Minutes Capped" << endl;
-                                    }
-
-                                    if (A[index].Status == "Delayed" || A[index].Status == "delayed")
-                                    {
-                                        A[index].Status = "Delayed";
-                                    }
-                                    else if (A[index].Status == "Emergency" || A[index].Status == "emergency")
-                                    {
-                                        A[index].Status = "Emergency";
-                                    }
-                                    else
-                                    {
-                                        A[index].Status = "Delayed";
-                                    }
-
-                                    A[index].PriorityScore = CalculatePriorityScore(A[index].Status, A[index].delayMinutes);
-                                    UpdateBSTFlight(tree, flightId, A[index]);
-                                    heap.HeapifyUp(A, index);
-
-                                    cout << "Flight ID " << flightId << " has been delayed by " << delMin << " minutes!" << endl;
-                                }
-                            }
-                        }
-                        break;
+                        cout << "No Flights yet!" << endl;
                     }
-
-                    case 6:
+                    else
                     {
-                        if (heapSize == 0)
-                        {
-                            cout << "No Flights yet!" << endl;
-                        }
-                        else
-                        {
 
-                            heap.DisplayHeap(A, heapSize);
+                        heap.DisplayHeap(A, heapSize);
 
-                            cout << endl;
-                        }
-                        break;
+                        cout << endl;
                     }
-                    case 7:
+                    break;
+                }
+                case 7:
+                {
+                    if (heapSize == 0)
                     {
-                        if (heapSize == 0)
-                        {
-                            cout << "Heap is Empty!" << endl;
-                        }
-                        else
-                        {
-                            heap.ShowHeapArray(A, heapSize);
-                        }
-                        break;
+                        cout << "Heap is Empty!" << endl;
                     }
-                    case 0:
+                    else
                     {
-                        cout << "Exiting Runway..." << endl;
-                        saveQueue(A, heapSize);
-                        break;
+                        heap.ShowHeapArray(A, heapSize);
                     }
+                    break;
+                }
+                case 0:
+                {
+                    cout << "Exiting Runway..." << endl;
+                    saveQueue(A, heapSize);
+                    break;
+                }
 
-                    default:
-                    {
-                        cout << "Invalid Choice! Try again." << endl;
-                    }
-
+                default:
+                {
+                    cout << "Invalid Choice! Try again." << endl;
+                }
                 }
 
             } while (Hchoice != 0);
-
-        } 
+        }
 
         tree.BSTsaveRecords();
         saveQueue(A, heapSize);
-    
-    }while (Choice != 3);
+
+    } while (Choice != 3);
 
     return 0;
 }

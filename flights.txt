@@ -1,1 +1,16 @@
-101 Lahore Karachi PIA 09.30 11.30 18000 Schedueled (no disablities or special needs)
+201,Lahore,Karachi,PIA,09:30,11:15,1.75,18000,Delayed,30,230,absent
+202,Karachi,Islamabad,Airblue,08:00,10:00,2,22000,Scheduled,0,100,absent
+203,Islamabad,Lahore,SereneAir,10:15,11:15,1,12000,Delayed,20,220,absent
+204,Lahore,Skardu,PIA,11:00,12:15,1.25,24000,Emergency,0,300,absent
+205,Multan,Karachi,PIA,07:45,09:30,1.75,16000,Delayed,35,235,absent
+206,Karachi,Lahore,AirSial,09:00,10:45,1.75,19000,Delayed,10,210,absent
+207,Lahore,Multan,Airblue,10:00,11:15,1.25,9000,Scheduled,0,100,absent
+208,Multan,Islamabad,SereneAir,12:00,13:30,1.5,8000,Scheduled,0,100,absent
+209,Lahore,Islamabad,PIA,14:00,15:30,1.5,35000,Scheduled,0,100,absent
+210,Karachi,Multan,AirSial,12:00,13:30,1.5,7000,Scheduled,0,100,absent
+212,Faisalabad,Islamabad,Airblue,13:00,14:15,1.25,10000,Scheduled,0,100,absent
+214,Quetta,Islamabad,PIA,12:00,13:30,1.5,10000,Scheduled,0,100,absent
+215,Lahore,Peshawar,AirSial,08:30,10:00,1.5,13000,Scheduled,0,100,absent
+216,Peshawar,Islamabad,Airblue,11:00,11:45,0.75,11000,Scheduled,0,100,absent
+217,Lahore,Sialkot,PIA,07:00,08:00,1,7000,Scheduled,0,100,absent
+218,Sialkot,Karachi,SereneAir,09:00,11:00,2,7000,Scheduled,0,100,absent
